@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language & Culture Resonance Pulse</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  
+  <script type="text/babel">
+const CheckCircle = (props) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+    <polyline points="22 4 12 14.01 9 11.01" />
+  </svg>
+);
+
+const Download = (props) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="7 10 12 15 17 10" />
+    <line x1="12" y1="15" x2="12" y2="3" />
+  </svg>
+);
+
+const ChevronRight = (props) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="9 18 15 12 9 6" />
+  </svg>
+);
+
+const ChevronLeft = (props) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width={props.size || 24} height={props.size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="15 18 9 12 15 6" />
+  </svg>
+);
+
+function ResonancePulseForm() {
+  const { useState, useEffect } = React;
+
+
+const questions = {
+  q1: {
+    id: 'q1',
+    text: 'How are language and localization decisions primarily made in your organization?',
+    type: 'radio',
+    required: true,
+    options: [
+      { text: 'Decisions are primarily driven by internal teams and style guides', posture: 'P1' },
+      { text: 'We rely on linguistic accuracy and translation quality standards', posture: 'P1' },
+      { text: 'We adapt based on regional or local team feedback', posture: 'P2' },
+      { text: 'We validate decisions with input from target consumers', posture: 'P5' },
+      { text: 'This varies significantly by market', posture: 'P3' }
+    ]
+  },
+  q2: {
+    id: 'q2',
+    text: 'How confident are you that your localized content is interpreted as intended by target audiences?',
+    type: 'radio',
+    required: true,
+    options: [
+      { text: 'Very confident across all markets', posture: 'P1' },
+      { text: 'Confident in some markets, uncertain in others', posture: 'P3' },
+      { text: 'We ensure accuracy but are unsure about tone and intent', posture: 'P2' },
+      { text: 'We have limited visibility into how content is received', posture: 'P4' },
+      { text: 'This is not currently evaluated', posture: 'P2' }
+    ]
+  },
+  q3: {
+    id: 'q3',
+    text: 'How does your organization approach cultural adaptation beyond translation?',
+    type: 'radio',
+    required: true,
+    options: [
+      { text: 'Minimal adaptation—translation is our primary focus', posture: 'P1' },
+      { text: 'We adapt selectively based on known market differences', posture: 'P3' },
+      { text: 'Regional teams provide input on cultural considerations', posture: 'P2' },
+      { text: 'Cultural considerations are integrated early in content planning', posture: 'P5' },
+      { text: 'We are still defining our approach to cultural adaptation', posture: 'P4' }
+    ]
+  },
+  q4: {
+    id: 'q4',
+    text: 'How are cultural expectations and norms accounted for in your localization process?',
+    type: 'radio',
+    required: true,
+    options: [
+      { text: 'They are generally assumed based on internal knowledge', posture: 'P1' },
+      { text: 'We rely on secondary research and published guidelines', posture: 'P2' },
+      { text: 'In-market stakeholders or partners provide guidance', posture: 'P3' },
+      { text: 'We validate assumptions through consumer feedback or testing', posture: 'P5' },
+      { text: 'Our approach is inconsistent across markets', posture: 'P4' }
+    ]
+  },
+  q5: {
+    id: 'q5',
+    text: 'When do you typically validate localized content with target consumers?',
+    type: 'radio',
+    required: true,
+    options: [
+      { text: 'Prior to launch through testing or research', posture: 'P5' },
+      { text: 'After launch, based on performance or feedback', posture: 'P2' },
+      { text: 'Only in high-risk or high-priority markets', posture: 'P3' },
+      { text: 'Rarely or informally', posture: 'P4' },
+      { text: 'We do not currently validate with consumers', posture: 'P1' }
+    ]
+  },
+  q6: {
+    id: 'q6',
+    text: 'How much direct access do you have to consumer insights about language and cultural resonance?',
+    type: 'radio',
+    required: true,
+    options: [
+      { text: 'We regularly gather direct input from target consumers', posture: 'P5' },
+      { text: 'We rely on indirect signals like performance metrics or support tickets', posture: 'P2' },
+      { text: 'We receive anecdotal feedback from regional teams or partners', posture: 'P3' },
+      { text: 'Our access to consumer insight is limited or inconsistent', posture: 'P4' },
+      { text: 'We have no visibility into consumer interpretation', posture: 'P1' }
+    ]
+  },
+  q7: {
+    id: 'q7',
+    text: 'Where do you most often see misalignment between your intent and how customers respond across markets?',
+    subtitle: 'Select up to 2',
+    type: 'checkbox',
+    required: true,
+    maxSelections: 2,
+    options: [
+      { text: 'Brand credibility and trust' },
+      { text: 'Understanding of product value or use' },
+      { text: 'Customer support and post-purchase experience' },
+      { text: 'Market compliance, expectations, or reputational risk' }
+    ]
+  },
+  q8: {
+    id: 'q8',
+    text: 'How clearly defined are your high-risk markets for language and cultural alignment?',
+    type: 'radio',
+    required: true,
+    options: [
+      { text: 'Clearly defined and prioritized', posture: 'P5' },
+      { text: 'Informally understood but not formally documented', posture: 'P2' },
+      { text: 'Defined for some regions but not others', posture: 'P3' },
+      { text: 'Emerging as a consideration', posture: 'P4' },
+      { text: 'Not currently defined', posture: 'P1' }
+    ]
+  },
+  q9: {
+    id: 'q9',
+    text: 'How ready is your organization to deepen consumer insight into language and cultural resonance?',
+    type: 'radio',
+    required: true,
+    options: [
+      { text: 'We actively seek opportunities to gather consumer input', posture: 'P5' },
+      { text: 'We value it but face constraints in timing, budget, or scale', posture: 'P4' },
+      { text: 'We rely primarily on internal expertise and established processes', posture: 'P1' },
+      { text: 'We are exploring what this would require', posture: 'P4' },
+      { text: 'This is not a current focus area', posture: 'P1' }
+    ]
+  },
+  q10: {
+    id: 'q10',
+    text: 'Which of the following areas are most important to your organization right now?',
+    subtitle: 'Select all that apply',
+    type: 'checkbox',
+    required: false,
+    options: [
+      { text: 'Market expansion or entry into new regions', angle: 'growth' },
+      { text: 'Growth opportunities in existing markets', angle: 'growth' },
+      { text: 'Performance concerns (conversion, engagement, adoption)', angle: 'growth' },
+      { text: 'Customer loyalty or retention concerns', angle: 'trust' },
+      { text: 'Brand consistency challenges across markets', angle: 'trust' },
+      { text: 'Internal alignment on language and cultural strategy', angle: 'trust' },
+      { text: 'External or regulatory pressure', angle: 'risk' },
+      { text: 'General exploration of language and culture impact', angle: 'growth' }
+    ]
+  },
+  q11: {
+    id: 'q11',
+    text: 'Is there anything else about your language and cultural approach you would like to share?',
+    type: 'text',
+    required: false
+  }
+};
+
+const postures = {
+  P1: {
+    name: 'Language-Confident, Culture-Assumed',
+    whatThisMeans: 'Your organization demonstrates strong confidence in linguistic accuracy and translation quality. Processes, vendors, and standards are well established, and language execution is considered reliable across markets.\n\nHowever, cultural expectations — such as tone, formality, persuasion style, and emotional resonance — are often inferred rather than directly validated with consumers. As a result, internal confidence is high, while actual in-market reception remains largely untested.',
+    misalignmentTitle: 'Where Misalignment Is Most Likely to Surface',
+    misalignmentContext: 'This suggests that while language is technically correct, meaning or intent may not always land as expected across cultures.',
+    studyValue: 'A Language & Culture Resonance Study can help validate how audiences interpret tone, intent, and meaning — beyond accuracy alone.',
+    whatHappensNext: [
+      'The Resonance Pulse reflects internal perspective.',
+      'The Language & Culture Resonance Study measures how consumers actually respond.',
+      'Explore how consumer cultural insight can strengthen confidence where assumptions currently exist.'
+    ]
+  },
+  P2: {
+    name: 'Operationally Mature, Consumer-Unvalidated',
+    whatThisMeans: 'Your organization has mature global workflows, regional stakeholders, and operational clarity around language and content decisions. Execution is efficient, and responsibilities are clearly defined.\n\nHowever, most decisions rely on internal expertise and post-launch signals rather than early, direct consumer validation. Cultural assumptions persist not because of neglect, but because cultural insight is rarely gathered when it could most influence outcomes.',
+    misalignmentTitle: 'Where Misalignment Is Most Likely to Surface',
+    misalignmentContext: 'This indicates that operations may be optimized internally, while consumer expectations vary more than anticipated.',
+    studyValue: 'A Language & Culture Resonance Study can provide early, directional validation to support confident decisions before launch or expansion.',
+    whatHappensNext: [
+      'Internal confidence is strong.',
+      'Consumer confidence is not yet evident.',
+      'Learn how consumer cultural insight can reduce blind spots without slowing execution.'
+    ]
+  },
+  P3: {
+    name: 'Market-Aware, Inconsistently Applied',
+    whatThisMeans: 'Your organization recognizes that cultural and language nuance matters. Adaptation occurs in key markets, and some teams actively seek local input.\n\nHowever, practices vary widely by region, team, or budget. Insight is applied unevenly, and learning is not always shared or scaled. As a result, consumer experience can feel inconsistent across markets.',
+    misalignmentTitle: 'Where Misalignment Is Most Likely to Surface',
+    misalignmentContext: 'This suggests strong performance in some markets, alongside missed opportunities in others.',
+    studyValue: 'A Language & Culture Resonance Study can help standardize insight across markets — clarifying where adaptation matters most and where consistency works.',
+    whatHappensNext: [
+      'Market awareness exists.',
+      'Consistency does not.',
+      'Discover how a shared resonance framework can scale insight across regions.'
+    ]
+  },
+  P4: {
+    name: 'Consumer-Aware, Structurally Limited',
+    whatThisMeans: 'Your organization values consumer insight and understands the importance of cultural resonance. Teams want to integrate insight earlier and more often.\n\nHowever, structural limitations — such as budget, tools, timing, or scalability — prevent consistent application. Research may arrive too late, be too narrow, or remain aspirational rather than operational.',
+    misalignmentTitle: 'Where Misalignment Is Most Likely to Surface',
+    misalignmentContext: 'This reflects a gap between strategic intent and execution capability.',
+    studyValue: 'A Language & Culture Resonance Study offers a scalable way to integrate consumer cultural insight earlier — without overburdening teams.',
+    whatHappensNext: [
+      'The intent is there.',
+      'The structure needs support.',
+      'Explore research models designed for speed, scale, and real-world constraints.'
+    ]
+  },
+  P5: {
+    name: 'Consumer-Validated, Culturally Intentional',
+    whatThisMeans: 'Your organization actively validates language and cultural decisions with consumers and integrates insight early in planning. Cultural strategy is intentional, not reactive.\n\nYou understand where to adapt, where to remain consistent, and how resonance supports both brand strength and business outcomes across markets.',
+    misalignmentTitle: 'Where Focus Is Most Valuable',
+    misalignmentContext: 'This reflects a forward-looking approach focused on refinement and sustained alignment.',
+    studyValue: 'A Language & Culture Resonance Study helps maintain alignment as markets, categories, and expectations evolve.',
+    whatHappensNext: [
+      'Insight is already embedded.',
+      'The opportunity is refinement and scale.',
+      'See how ongoing resonance measurement can support confident global growth.'
+    ]
+  }
+};
+
+  const [currentStep, setCurrentStep] = useState(0);
+  const [contactInfo, setContactInfo] = useState({ name: '', email: '', company: '' });
+  const [consents, setConsents] = useState({ contact: false, privacy: false });
+  const [answers, setAnswers] = useState({});
+  const [results, setResults] = useState(null);
+  const [error, setError] = useState('');
+  const [submissions, setSubmissions] = useState([]);
+  const [emailSent, setEmailSent] = useState(false);
+
+  const totalSteps = 15; // intro + 3 contact fields + 11 questions
+  const questionKeys = Object.keys(questions);
+
+  useEffect(() => {
+    loadSubmissions();
+  }, []);
+
+  const loadSubmissions = async () => {
+    try {
+      const result = await window.storage.list('submission:', true);
+      if (result?.keys) {
+        const allSubmissions = await Promise.all(
+          result.keys.map(async (key) => {
+            const data = await window.storage.get(key, true);
+            return data ? JSON.parse(data.value) : null;
+          })
+        );
+        setSubmissions(allSubmissions.filter(Boolean));
+      }
+    } catch (error) {
+      console.log('No previous submissions');
+    }
+  };
+
+  const calculatePosture = () => {
+    const scores = { P1: 0, P2: 0, P3: 0, P4: 0, P5: 0 };
+    
+    // Main scoring from Q1-Q6, Q8-Q9 (8 questions total, max 8 points per posture)
+    ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q8', 'q9'].forEach(qId => {
+      const answer = answers[qId];
+      const question = questions[qId];
+      const selectedOption = question.options.find(opt => opt.text === answer);
+      if (selectedOption?.posture) {
+        scores[selectedOption.posture]++;
+      }
+    });
+
+    // Q7 light reinforcement (max 0.5 points = ~6% of total 8.5 possible)
+    const q7Mapping = {
+      'Brand credibility and trust': { P5: 0.25, P4: 0.25 },
+      'Understanding of product value or use': { P3: 0.25, P2: 0.25 },
+      'Customer support and post-purchase experience': { P2: 0.25, P3: 0.25 },
+      'Market compliance, expectations, or reputational risk': { P5: 0.25, P1: 0.25 }
+    };
+
+    if (answers.q7 && Array.isArray(answers.q7)) {
+      answers.q7.forEach(selection => {
+        const mapping = q7Mapping[selection];
+        if (mapping) {
+          Object.entries(mapping).forEach(([posture, points]) => {
+            scores[posture] += points;
+          });
+        }
+      });
+    }
+
+    let maxScore = Math.max(...Object.values(scores));
+    let primaryPosture = Object.keys(scores).find(p => scores[p] === maxScore);
+
+    // DEBUG: Log scores to console
+    console.log('=== POSTURE SCORES ===');
+    console.log('P1:', scores.P1);
+    console.log('P2:', scores.P2);
+    console.log('P3:', scores.P3);
+    console.log('P4:', scores.P4);
+    console.log('P5:', scores.P5);
+    console.log('Primary Posture:', primaryPosture, 'Score:', maxScore);
+
+    // GUARDRAILS: Define contradictory combinations that should never appear together
+    const contradictoryPairs = {
+      'P1': ['P5', 'P4'], // P1 assumes culture; P5 validates, P4 is consumer-aware
+      'P2': ['P5'],        // P2 is unvalidated; P5 is validated
+      'P4': ['P1'],        // P4 is consumer-aware; P1 lacks consumer awareness
+      'P5': ['P1', 'P2']   // P5 is validated; P1 assumes, P2 is unvalidated
+    };
+
+    // Find secondary posture with guardrails
+    let secondaryPosture = null;
+    let secondaryTension = null;
+    let secondaryCTA = null;
+    
+    const sortedPostures = Object.entries(scores)
+      .filter(([p]) => p !== primaryPosture)
+      .sort(([, a], [, b]) => b - a);
+    
+    console.log('Sorted postures for secondary:', sortedPostures);
+    
+    // Look for a valid secondary posture that isn't contradictory
+    for (const [posture, score] of sortedPostures) {
+      console.log(`Checking ${posture} (score: ${score}) - needs ${maxScore - 1} or higher`);
+      
+      if (score >= maxScore - 1) {
+        // Check if this pairing is allowed
+        const isContradictory = contradictoryPairs[primaryPosture]?.includes(posture) || 
+                               contradictoryPairs[posture]?.includes(primaryPosture);
+        
+        console.log(`  ${posture} is within range. Contradictory? ${isContradictory}`);
+        
+        if (!isContradictory) {
+          secondaryPosture = posture;
+          console.log(`  ✓ Secondary posture selected: ${posture}`);
+          
+          
+          // Define tension headlines and CTAs for productive pairings
+          const pairingKey = [primaryPosture, posture].sort().join('+');
+          const tensionMap = {
+            'P2+P3': {
+              headline: 'Strong systems, uneven market application.',
+              explanation: 'At the same time, your responses suggest that market and cultural insights are not yet applied consistently across teams or regions. While awareness exists, execution varies—often depending on individuals or markets rather than shared standards or decision frameworks.',
+              cta: 'Validate where your strongest processes are delivering uneven outcomes across markets.'
+            },
+            'P3+P4': {
+              headline: 'Insight exists, structure lags.',
+              explanation: 'In parallel, there is clear consumer awareness, but limited structural capacity to act on it at scale. Insights are present, yet organizational constraints—such as resources, governance, or prioritization—limit how consistently they influence decisions.',
+              cta: 'Ground your market and consumer insight in evidence that supports scalable decisions.'
+            },
+            'P2+P4': {
+              headline: 'Operational strength, consumer insight not yet embedded.',
+              explanation: 'At the same time, consumer understanding appears to exist, but it is not fully embedded into operational workflows. This often reflects a disconnect between teams—where operational systems are strong, yet consumer insight is applied unevenly or too late in the process.',
+              cta: 'Identify where consumer insight can be integrated earlier to strengthen global decisions.'
+            }
+          };
+          
+          const tensionData = tensionMap[pairingKey];
+          if (tensionData) {
+            secondaryTension = {
+              headline: tensionData.headline,
+              explanation: tensionData.explanation
+            };
+            secondaryCTA = tensionData.cta;
+          }
+          
+          break; // Found a valid secondary, stop looking
+        } else {
+          console.log(`  ✗ ${posture} is contradictory with ${primaryPosture}`);
+        }
+      }
+    }
+    
+    console.log('Final secondary posture:', secondaryPosture);
+    console.log('======================');
+
+    // Generate contextual insight from Q7
+    let q7Insight = '';
+    if (answers.q7 && answers.q7.length > 0) {
+      const insights = {
+        'Brand credibility and trust': 'brand trust and credibility',
+        'Understanding of product value or use': 'product understanding and value communication',
+        'Customer support and post-purchase experience': 'customer support effectiveness and post-purchase experience',
+        'Market compliance, expectations, or reputational risk': 'regulatory compliance and reputational risk'
+      };
+      
+      const selectedInsights = answers.q7.map(s => insights[s]).filter(Boolean);
+      
+      if (selectedInsights.length === 1) {
+        q7Insight = `You also associate language and culture most strongly with ${selectedInsights[0]}`;
+      } else if (selectedInsights.length === 2) {
+        q7Insight = `You also associate language and culture most strongly with ${selectedInsights[0]} and ${selectedInsights[1]}`;
+      }
+      
+      const contextByPosture = {
+        P1: ', suggesting these areas may benefit from more direct consumer validation.',
+        P2: ', which often indicates operational maturity that could be enhanced with consumer insight.',
+        P3: ', which often signals awareness of variation but a need for more consistent frameworks.',
+        P4: ', suggesting strong strategic awareness that may benefit from additional resources or prioritization.',
+        P5: ', reinforcing your consumer-validated approach to cultural alignment.'
+      };
+      
+      q7Insight += contextByPosture[primaryPosture] || '.';
+    }
+
+    // Analyze Q10 study angles
+    let studyAngles = { growth: 0, trust: 0, risk: 0 };
+    let studyAngleInsight = '';
+    
+    if (answers.q10 && answers.q10.length > 0) {
+      const q10Options = questions.q10.options;
+      
+      answers.q10.forEach(selection => {
+        const option = q10Options.find(opt => opt.text === selection);
+        if (option?.angle) {
+          studyAngles[option.angle]++;
+        }
+      });
+
+      const activeAngles = Object.entries(studyAngles)
+        .filter(([_, count]) => count > 0)
+        .sort(([_, a], [__, b]) => b - a)
+        .map(([angle]) => angle);
+
+      // Generate study angle messaging
+      const angleMessages = {
+        growth: 'growth and expansion',
+        trust: 'trust and brand consistency',
+        risk: 'risk mitigation and compliance'
+      };
+
+      const combinedMessages = {
+        'growth,trust': 'Your responses suggest that growth and trust considerations are driving this reflection. A Language & Culture Resonance Study can help validate how audiences interpret meaning and intent as you scale without eroding relationships.',
+        'growth,risk': 'Your responses suggest that growth and risk considerations are driving this reflection. A Language & Culture Resonance Study can help validate market readiness and reduce uncertainty as you expand with confidence.',
+        'trust,risk': 'Your responses suggest that trust and risk considerations are driving this reflection. A Language & Culture Resonance Study can help protect brand perception and validate cultural alignment in sensitive contexts.',
+        'growth,trust,risk': 'Your responses suggest that growth, trust, and risk considerations are all factors. A comprehensive Language & Culture Resonance Study can validate how meaning translates across markets while protecting your brand and reducing exposure.',
+        'growth': 'Your responses suggest that growth considerations are driving this reflection. A Language & Culture Resonance Study can help identify where language and culture are supporting or limiting adoption and expansion.',
+        'trust': 'Your responses suggest that trust and brand consistency are driving this reflection. A Language & Culture Resonance Study can help validate how consumers interpret brand intent and emotional resonance across markets.',
+        'risk': 'Your responses suggest that risk mitigation is driving this reflection. A Language & Culture Resonance Study can help identify where misinterpretation could create exposure before launch or expansion.'
+      };
+
+      const angleKey = activeAngles.join(',');
+      studyAngleInsight = combinedMessages[angleKey] || '';
+    }
+
+    return { 
+      primaryPosture, 
+      secondaryPosture, 
+      secondaryTension,
+      secondaryCTA,
+      scores, 
+      q7Insight,
+      studyAngles,
+      studyAngleInsight
+    };
+  };
+
+  const handleNext = async () => {
+    setError('');
+
+    // Intro page validation
+    if (currentStep === 0) {
+      if (!consents.contact) {
+        setError('Please confirm you agree to be contacted');
+        return;
+      }
+      if (!consents.privacy) {
+        setError('Please accept the privacy policy to continue');
+        return;
+      }
+      setCurrentStep(1);
+      return;
+    }
+
+    // Contact info validation
+    if (currentStep === 1 && !contactInfo.name.trim()) {
+      setError('Please enter your name');
+      return;
+    }
+    if (currentStep === 2) {
+      if (!contactInfo.email.trim()) {
+        setError('Please enter your email');
+        return;
+      }
+      if (!/\S+@\S+\.\S+/.test(contactInfo.email)) {
+        setError('Please enter a valid email address');
+        return;
+      }
+    }
+    if (currentStep === 3 && !contactInfo.company.trim()) {
+      setError('Please enter your company name');
+      return;
+    }
+
+    // Question validation
+    if (currentStep >= 4) {
+      const questionIndex = currentStep - 4;
+      const questionId = questionKeys[questionIndex];
+      const question = questions[questionId];
+
+      if (question.required) {
+        if (question.type === 'checkbox') {
+          const selected = answers[questionId] || [];
+          if (selected.length === 0) {
+            setError('Please select at least one option');
+            return;
+          }
+          if (question.maxSelections && selected.length > question.maxSelections) {
+            setError(`Please select no more than ${question.maxSelections} options`);
+            return;
+          }
+        } else if (question.type === 'radio' && !answers[questionId]) {
+          setError('Please select an option');
+          return;
+        }
+      }
+    }
+
+    if (currentStep === totalSteps - 1) {
+      const result = calculatePosture();
+      setResults(result);
+
+      // Prepare comprehensive submission data for Google Apps Script
+      const submission = {
+        timestamp: new Date().toISOString(),
+        contact: contactInfo,
+        consents: consents,
+        primaryPosture: result.primaryPosture,
+        secondaryPosture: result.secondaryPosture,
+        secondaryTension: result.secondaryTension,
+        studyAngles: result.studyAngles,
+        strategicFocus: (() => {
+          if (!result.studyAngles) return '';
+          const angles = Object.entries(result.studyAngles)
+            .filter(([_, count]) => count > 0)
+            .sort(([_, a], [__, b]) => b - a)
+            .map(([angle]) => angle);
+          const angleLabels = { growth: 'Growth', trust: 'Trust', risk: 'Risk' };
+          if (angles.length === 1) return angleLabels[angles[0]];
+          if (angles.length === 2) return `${angleLabels[angles[0]]} and ${angleLabels[angles[1]]}`;
+          if (angles.length === 3) return 'Growth, Trust, and Risk';
+          return '';
+        })(),
+        primaryStudyAngle: Object.entries(result.studyAngles)
+          .filter(([_, count]) => count > 0)
+          .sort(([_, a], [__, b]) => b - a)
+          .map(([angle]) => angle)
+          .join(', ') || 'none',
+        q7Selections: answers.q7 || [],
+        q10Selections: answers.q10 || [],
+        // Include all individual question answers
+        q1: answers.q1 || '',
+        q2: answers.q2 || '',
+        q3: answers.q3 || '',
+        q4: answers.q4 || '',
+        q5: answers.q5 || '',
+        q6: answers.q6 || '',
+        q7: answers.q7 || [],
+        q8: answers.q8 || '',
+        q9: answers.q9 || '',
+        q10: answers.q10 || [],
+        q11: answers.q11 || ''
+      };
+
+      // Send to Google Apps Script (do this FIRST, before storage)
+      if (!emailSent) {
+        try {
+          await sendToGoogleScript(submission);
+          setEmailSent(true);
+        } catch (error) {
+          console.error('Error sending to Google Apps Script:', error);
+        }
+      }
+
+      // Try to save to local storage (if available)
+      try {
+        const key = `submission:${Date.now()}`;
+        await window.storage.set(key, JSON.stringify(submission), true);
+        await loadSubmissions();
+      } catch (error) {
+        console.log('Local storage not available (expected when running locally):', error);
+      }
+
+      setCurrentStep(totalSteps);
+    } else {
+      setCurrentStep(currentStep + 1);
+    }
+  };
+
+  const handleBack = () => {
+    setError('');
+    if (currentStep > 0) {
+      setCurrentStep(currentStep - 1);
+    }
+  };
+
+  const exportToCSV = () => {
+    const headers = [
+      'Timestamp', 
+      'Name', 
+      'Email', 
+      'Company', 
+      'Primary Posture', 
+      'Secondary Posture', 
+      'Study Angle(s)',
+      'Q7 Misalignment Areas',
+      'Q10 Priorities', 
+      'Q11 Additional Comments'
+    ];
+    const rows = submissions.map(s => [
+      s.timestamp,
+      s.contact.name,
+      s.contact.email,
+      s.contact.company,
+      postures[s.primaryPosture].name,
+      s.secondaryPosture ? postures[s.secondaryPosture].name : '',
+      s.primaryStudyAngle || '',
+      (s.q7Selections || []).join('; '),
+      (s.q10 || []).join('; '),
+      s.q11 || ''
+    ]);
+
+    const csv = [headers, ...rows]
+      .map(row => row.map(cell => `"${cell}"`).join(','))
+      .join('\n');
+
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `resonance-pulse-responses-${Date.now()}.csv`;
+    a.click();
+  };
+
+  const sendToGoogleScript = async (submission) => {
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxVLJedPI859snIBgwzIWb56Mx-t5oRf03fLT-oukXql1hfF1snNs41ZvfR-S9kpVJSew/exec';
+    
+    try {
+      console.log('Sending to Google Apps Script...', submission);
+      
+      // Use fetch with form data
+      const formData = new FormData();
+      formData.append('data', JSON.stringify(submission));
+      
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        body: formData,
+        redirect: 'follow'
+      });
+      
+      console.log('Response status:', response.status);
+      const text = await response.text();
+      console.log('Response text:', text);
+      console.log('Submission sent to Google Apps Script successfully');
+      
+      // Check if it contains success
+      if (text.includes('success') || text.includes('Submission Received')) {
+        console.log('✓ Submission confirmed successful');
+      }
+      
+    } catch (error) {
+      console.error('Error sending to Google Apps Script:', error);
+    }
+  };
+
+  const downloadPDF = () => {
+    // Create a printable version
+    const printWindow = window.open('', '_blank');
+    const primary = postures[results.primaryPosture];
+    const secondary = results.secondaryPosture ? postures[results.secondaryPosture] : null;
+    const q7Selections = answers.q7 || [];
+    
+    // Determine strategic focus from Q10
+    let strategicFocus = '';
+    if (results.studyAngles) {
+      const angles = Object.entries(results.studyAngles)
+        .filter(([_, count]) => count > 0)
+        .sort(([_, a], [__, b]) => b - a)
+        .map(([angle]) => angle);
+      
+      const angleLabels = { growth: 'Growth', trust: 'Trust', risk: 'Risk' };
+      
+      if (angles.length === 1) {
+        strategicFocus = angleLabels[angles[0]];
+      } else if (angles.length === 2) {
+        strategicFocus = `${angleLabels[angles[0]]} and ${angleLabels[angles[1]]}`;
+      } else if (angles.length === 3) {
+        strategicFocus = 'Growth, Trust, and Risk';
+      }
+    }
+    
+    const htmlContent = `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Language & Culture Resonance Pulse - Results</title>
+        <style>
+          body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.6; color: #374151; }
+          h1 { color: #0075b2; border-bottom: 3px solid #0075b2; padding-bottom: 10px; }
+          h2 { color: #1F2937; margin-top: 30px; font-size: 24px; }
+          h3 { color: #374151; margin-top: 20px; font-size: 18px; }
+          .posture-name { color: #0075b2; font-size: 28px; font-weight: bold; margin: 10px 0; }
+          .section { margin: 25px 0; }
+          .section p { margin: 10px 0; }
+          .secondary-box { background: #EFF6FF; border-left: 4px solid #3B82F6; padding: 20px; margin: 20px 0; }
+          .next-steps-box { background: #e6f4fb; border-left: 4px solid #0075b2; padding: 20px; margin: 20px 0; }
+          ul { margin: 10px 0 10px 20px; }
+          li { margin: 5px 0; }
+          .footer { margin-top: 40px; padding-top: 20px; border-top: 2px solid #E5E7EB; font-size: 14px; color: #6B7280; }
+          .email-link { color: #0075b2; text-decoration: none; }
+          @media print { body { margin: 20px; } }
+        </style>
+      </head>
+      <body>
+        <h1>Language & Culture Resonance Pulse</h1>
+        <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+        <p><strong>Participant:</strong> ${contactInfo.name}, ${contactInfo.company}</p>
+        
+        <div class="section">
+          <h2>Primary Posture</h2>
+          <div class="posture-name">${primary.name}</div>
+        </div>
+        
+        <div class="section">
+          <h3>What This Means</h3>
+          ${primary.whatThisMeans.split('\n\n').map(p => `<p>${p}</p>`).join('')}
+        </div>
+        
+        ${secondary ? `
+          <div class="secondary-box">
+            <h3>Secondary Posture Detected</h3>
+            <div style="font-size: 20px; font-weight: bold; color: #1E40AF; margin: 10px 0;">${secondary.name}</div>
+            ${results.secondaryTension ? `
+              <p style="font-size: 18px; font-weight: 600; font-style: italic; margin: 15px 0;">${results.secondaryTension.headline}</p>
+              <p>${results.secondaryTension.explanation}</p>
+              ${results.secondaryCTA ? `
+                <div style="margin-top: 15px; padding: 15px; background: #F3F4F6; border-left: 3px solid #9CA3AF; border-radius: 4px;">
+                  <p style="font-weight: 600; margin: 0;">${results.secondaryCTA}</p>
+                </div>
+              ` : ''}
+            ` : `
+              <p><strong>Meaning:</strong></p>
+              <p>${secondary.whatThisMeans.split('\n\n')[0]}</p>
+            `}
+          </div>
+        ` : ''}
+        
+        ${q7Selections.length > 0 ? `
+          <div class="section">
+            <h3>${primary.misalignmentTitle}</h3>
+            <p>Based on your responses, misalignment most often appears in:</p>
+            <ul>
+              ${q7Selections.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+            <p><em>${primary.misalignmentContext}</em></p>
+          </div>
+        ` : ''}
+        
+        ${strategicFocus ? `
+          <div class="section">
+            <h3>Your Current Strategic Focus</h3>
+            <p>Your responses suggest that <strong>${strategicFocus}</strong> considerations are driving this reflection.</p>
+            <p>${primary.studyValue}</p>
+          </div>
+        ` : ''}
+        
+        <div class="next-steps-box">
+          <h3>What Happens Next</h3>
+          ${primary.whatHappensNext.map(item => `<p>${item}</p>`).join('')}
+          <p style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #80c1e0;">
+            <strong>Contact Nimdzi to continue the conversation:</strong><br/>
+            <a href="mailto:globalresearch@nimdzi.com" class="email-link">globalresearch@nimdzi.com</a>
+          </p>
+        </div>
+        
+        <div class="footer">
+          <p><strong>Nimdzi Insights</strong> | Language & Culture Resonance Assessment</p>
+          <p>For more information, contact: globalresearch@nimdzi.com</p>
+        </div>
+      </body>
+      </html>
+    `;
+    
+    printWindow.document.write(htmlContent);
+    printWindow.document.close();
+    
+    // Trigger print dialog
+    setTimeout(() => {
+      printWindow.print();
+    }, 250);
+  };
+
+  const resetForm = () => {
+    setCurrentStep(0);
+    setContactInfo({ name: '', email: '', company: '' });
+    setConsents({ contact: false, privacy: false });
+    setAnswers({});
+    setResults(null);
+    setError('');
+    setEmailSent(false);
+  };
+
+  if (currentStep === totalSteps && results) {
+    const primary = postures[results.primaryPosture];
+    const secondary = results.secondaryPosture ? postures[results.secondaryPosture] : null;
+
+    // Get Q7 selections for display
+    const q7Selections = answers.q7 || [];
+
+    // Determine strategic focus from Q10
+    let strategicFocus = '';
+    if (results.studyAngles) {
+      const angles = Object.entries(results.studyAngles)
+        .filter(([_, count]) => count > 0)
+        .sort(([_, a], [__, b]) => b - a)
+        .map(([angle]) => angle);
+      
+      const angleLabels = {
+        growth: 'Growth',
+        trust: 'Trust',
+        risk: 'Risk'
+      };
+      
+      if (angles.length === 1) {
+        strategicFocus = angleLabels[angles[0]];
+      } else if (angles.length === 2) {
+        strategicFocus = `${angleLabels[angles[0]]} and ${angleLabels[angles[1]]}`;
+      } else if (angles.length === 3) {
+        strategicFocus = 'Growth, Trust, and Risk';
+      }
+    }
+
+    return (
+      <div className="min-h-screen bg-white flex flex-col">
+        <div className="max-w-3xl mx-auto w-full px-6 py-12">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-12 h-12 bg-[#cceefa] rounded-full flex items-center justify-center">
+              <CheckCircle className="text-[#00b0f0]" size={28} />
+            </div>
+            <h1 className="text-3xl font-bold text-gray-900">Your Results</h1>
+          </div>
+
+          {/* Primary Posture */}
+          <div className="mb-8">
+            <div className="mb-6">
+              <h2 className="text-xl font-semibold text-gray-900 mb-1">Primary Posture</h2>
+              <p className="text-2xl font-bold" style={{ color: '#0075b2' }}>{primary.name}</p>
+            </div>
+
+            <div className="mb-8">
+              <h3 className="text-lg font-semibold text-gray-900 mb-3 pb-2 inline-block" style={{ borderBottom: '2px solid #0075b2' }}>What This Means</h3>
+              <div className="text-gray-700 leading-relaxed space-y-4">
+                {primary.whatThisMeans.split('\n\n').map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Secondary Posture */}
+          {secondary && (
+            <div className="mb-8">
+              <h3 className="text-lg font-semibold text-gray-900 mb-3">Secondary Posture Detected</h3>
+              <p className="text-xl font-bold mb-3" style={{ color: '#0075b2' }}>{secondary.name}</p>
+              
+              {results.secondaryTension && (
+                <>
+                  <p className="font-semibold mb-3 italic" style={{ color: '#0075b2' }}>{results.secondaryTension.headline}</p>
+                  <p className="text-gray-700 leading-relaxed mb-4">{results.secondaryTension.explanation}</p>
+                </>
+              )}
+              
+              {!results.secondaryTension && (
+                <div className="text-gray-700 leading-relaxed">
+                  <p className="font-semibold mb-2">Meaning:</p>
+                  <p>{secondary.whatThisMeans.split('\n\n')[0]}</p>
+                </div>
+              )}
+              
+              {results.secondaryCTA && (
+                <div className="mt-4 p-4 rounded-r" style={{ backgroundColor: '#e6f4fb', borderLeft: '4px solid #0075b2' }}>
+                  <p className="text-gray-800 font-medium">{results.secondaryCTA}</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Where Misalignment Surfaces */}
+          {q7Selections.length > 0 && (
+            <div className="mb-8">
+              <h3 className="text-lg font-semibold text-gray-900 mb-3 pb-2 inline-block" style={{ borderBottom: '2px solid #0075b2' }}>{primary.misalignmentTitle}</h3>
+              <p className="text-gray-700 mb-3">Based on your responses, misalignment most often appears in:</p>
+              <ul className="list-disc list-inside space-y-2 mb-4 ml-4">
+                {q7Selections.map((selection, idx) => (
+                  <li key={idx} className="text-gray-700">{selection}</li>
+                ))}
+              </ul>
+              <p className="text-gray-700 italic">{primary.misalignmentContext}</p>
+            </div>
+          )}
+
+          {/* Strategic Focus */}
+          {strategicFocus && (
+            <div className="mb-8">
+              <h3 className="text-lg font-semibold text-gray-900 mb-3 pb-2 inline-block" style={{ borderBottom: '2px solid #0075b2' }}>Your Current Strategic Focus</h3>
+              <p className="text-gray-700 mb-3">
+                Your responses suggest that <strong style={{ color: '#0075b2' }}>{strategicFocus}</strong> considerations are driving this reflection.
+              </p>
+              <p className="text-gray-700">{primary.studyValue}</p>
+            </div>
+          )}
+
+          {/* What Happens Next */}
+          <div className="mb-8">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4 pb-2 inline-block" style={{ borderBottom: '2px solid #0075b2' }}>What Happens Next</h3>
+            <div className="space-y-2 mb-6">
+              {primary.whatHappensNext.map((item, idx) => (
+                <p key={idx} className="text-gray-700">{item}</p>
+              ))}
+            </div>
+            <div className="pt-6 border-t border-gray-200">
+              <p className="text-gray-700 mb-3 font-semibold">Contact Nimdzi to continue the conversation:</p>
+              <a 
+                href="mailto:globalresearch@nimdzi.com" 
+                className="inline-flex items-center gap-2 text-[#0075b2] hover:text-[#004a6e] font-medium"
+              >
+                globalresearch@nimdzi.com
+              </a>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <button
+            onClick={downloadPDF}
+            className="w-full text-white py-4 rounded-lg transition font-medium text-lg mb-4"
+            style={{ backgroundColor: "#00b0f0" }}
+            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "#0090c0"}
+            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "#00b0f0"}
+          >
+            Download Results as PDF
+          </button>
+
+          <button
+            onClick={resetForm}
+            className="w-full text-white py-4 rounded-lg transition font-medium text-lg"
+            style={{ backgroundColor: "#0075b2" }}
+            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "#005a8a"}
+            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "#0075b2"}
+          >
+            Complete Another Assessment
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const progress = ((currentStep + 1) / totalSteps) * 100;
+
+  return (
+    <div className="min-h-screen bg-white flex flex-col">
+      <div className="w-full bg-gray-200 h-2">
+        <div 
+          className="h-2 transition-all duration-300 ease-out"
+          style={{ width: `${progress}%`, backgroundColor: "#0075b2" }}
+        />
+      </div>
+
+      <div className="flex-1 flex flex-col">
+        <div className="max-w-2xl mx-auto w-full px-6 py-12 flex-1 flex flex-col">
+          {currentStep === 0 && (
+            <div className="mb-8">
+              <h1 className="text-3xl font-bold text-gray-900 mb-3">Language & Culture Resonance Pulse</h1>
+              <p className="text-gray-600 leading-relaxed">
+                Most organizations discover cultural and language misalignment only after performance or trust is impacted. This reflection helps organizations strategize and surface potential risks earlier.
+              </p>
+            </div>
+          )}
+
+          <div className="text-sm text-gray-500 mb-6">
+            {currentStep + 1} of {totalSteps}
+          </div>
+
+          <div className="flex-1">
+            {currentStep === 0 && (
+              <div className="space-y-8">
+                <div>
+                  <h2 className="text-xl font-semibold text-gray-900 mb-4">About This Assessment</h2>
+                  <p className="text-gray-700 leading-relaxed mb-4">
+                    The Language & Culture Resonance Pulse is a diagnostic tool designed to help you understand 
+                    how language and cultural decisions are currently made and validated within your organization.
+                  </p>
+                  <p className="text-gray-700 leading-relaxed mb-4">
+                    This assessment will provide you with:
+                  </p>
+                  <ul className="list-disc list-inside space-y-2 text-gray-700 ml-4 mb-6">
+                    <li>Your organization's resonance posture</li>
+                    <li>Key strengths and potential risk areas</li>
+                    <li>Recommended next steps for improvement</li>
+                    <li>A downloadable PDF of your results</li>
+                  </ul>
+                </div>
+
+                <div className="border-t border-gray-200 pt-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Consent & Privacy</h3>
+                  
+                  <label className="flex items-start gap-3 p-4 rounded-lg border-2 border-gray-200 hover:bg-gray-50 cursor-pointer mb-4">
+                    <input
+                      type="checkbox"
+                      checked={consents.contact}
+                      onChange={(e) => setConsents(prev => ({ ...prev, contact: e.target.checked }))}
+                      className="mt-1 w-5 h-5 text-[#0075b2] focus:ring-[#0091d9] rounded cursor-pointer"
+                    />
+                    <span className="text-gray-800 flex-1">
+                      I consent to being contacted by Nimdzi experts for further insights and/or opportunities.
+                    </span>
+                  </label>
+
+                  <label className="flex items-start gap-3 p-4 rounded-lg border-2 border-gray-200 hover:bg-gray-50 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={consents.privacy}
+                      onChange={(e) => setConsents(prev => ({ ...prev, privacy: e.target.checked }))}
+                      className="mt-1 w-5 h-5 text-[#0075b2] focus:ring-[#0091d9] rounded cursor-pointer"
+                    />
+                    <span className="text-gray-800 flex-1">
+                      I agree with Nimdzi's{' '}
+                      <a 
+                        href="https://nimdzi.com/privacy/" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-[#0075b2] hover:text-[#004a6e] underline"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        Privacy Policy
+                      </a>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            )}
+
+            {currentStep === 1 && (
+              <div>
+                <label className="block text-2xl font-semibold text-gray-900 mb-6">
+                  What is your name? <span className="text-red-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={contactInfo.name}
+                  onChange={(e) => setContactInfo(prev => ({ ...prev, name: e.target.value }))}
+                  onKeyPress={(e) => e.key === 'Enter' && handleNext()}
+                  className="w-full px-0 py-3 text-xl border-0 border-b-2 border-gray-300 focus:border-[#0075b2] focus:outline-none focus:ring-0 transition"
+                  placeholder="Type your answer here..."
+                  autoFocus
+                />
+              </div>
+            )}
+
+            {currentStep === 2 && (
+              <div>
+                <label className="block text-2xl font-semibold text-gray-900 mb-6">
+                  What is your email address? <span className="text-red-600">*</span>
+                </label>
+                <input
+                  type="email"
+                  value={contactInfo.email}
+                  onChange={(e) => setContactInfo(prev => ({ ...prev, email: e.target.value }))}
+                  onKeyPress={(e) => e.key === 'Enter' && handleNext()}
+                  className="w-full px-0 py-3 text-xl border-0 border-b-2 border-gray-300 focus:border-[#0075b2] focus:outline-none focus:ring-0 transition"
+                  placeholder="name@company.com"
+                  autoFocus
+                />
+              </div>
+            )}
+
+            {currentStep === 3 && (
+              <div>
+                <label className="block text-2xl font-semibold text-gray-900 mb-6">
+                  What company do you work for? <span className="text-red-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={contactInfo.company}
+                  onChange={(e) => setContactInfo(prev => ({ ...prev, company: e.target.value }))}
+                  onKeyPress={(e) => e.key === 'Enter' && handleNext()}
+                  className="w-full px-0 py-3 text-xl border-0 border-b-2 border-gray-300 focus:border-[#0075b2] focus:outline-none focus:ring-0 transition"
+                  placeholder="Type your answer here..."
+                  autoFocus
+                />
+              </div>
+            )}
+
+            {currentStep >= 4 && (() => {
+              const questionIndex = currentStep - 4;
+              const questionId = questionKeys[questionIndex];
+              const question = questions[questionId];
+
+              return (
+                <div>
+                  <div className="mb-8">
+                    <h2 className="text-2xl font-semibold text-gray-900 mb-2">
+                      {question.text} {question.required && <span className="text-red-600">*</span>}
+                    </h2>
+                    {question.subtitle && (
+                      <p className="text-gray-600 text-lg">{question.subtitle}</p>
+                    )}
+                  </div>
+
+                  {question.type === 'radio' && (
+                    <div className="space-y-3">
+                      {question.options.map((opt, idx) => (
+                        <label 
+                          key={idx}
+                          className="flex items-start gap-4 p-4 rounded-lg border-2 border-gray-200 hover:border-[#4da8d4] hover:bg-[#e6f4fb] cursor-pointer transition group"
+                          style={{
+                            borderColor: answers[questionId] === opt.text ? '#0075b2' : '',
+                            backgroundColor: answers[questionId] === opt.text ? '#e6f4fb' : ''
+                          }}
+                        >
+                          <input
+                            type="radio"
+                            name={questionId}
+                            value={opt.text}
+                            checked={answers[questionId] === opt.text}
+                            onChange={(e) => {
+                              setAnswers(prev => ({ ...prev, [questionId]: e.target.value }));
+                              setError('');
+                            }}
+                            className="mt-1 w-5 h-5 text-[#0075b2] focus:ring-[#0091d9] cursor-pointer"
+                          />
+                          <span className="text-gray-800 group-hover:text-gray-900 flex-1">{opt.text}</span>
+                        </label>
+                      ))}
+                    </div>
+                  )}
+
+                  {question.type === 'checkbox' && (
+                    <div className="space-y-3">
+                      {question.options.map((opt, idx) => {
+                        const isChecked = (answers[questionId] || []).includes(opt.text);
+                        return (
+                          <label 
+                            key={idx}
+                            className="flex items-start gap-4 p-4 rounded-lg border-2 border-gray-200 hover:border-[#4da8d4] hover:bg-[#e6f4fb] cursor-pointer transition group"
+                            style={{
+                              borderColor: isChecked ? '#0075b2' : '',
+                              backgroundColor: isChecked ? '#e6f4fb' : ''
+                            }}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={isChecked}
+                              onChange={() => {
+                                setAnswers(prev => {
+                                  const current = prev[questionId] || [];
+                                  const newValue = current.includes(opt.text)
+                                    ? current.filter(t => t !== opt.text)
+                                    : [...current, opt.text];
+                                  return { ...prev, [questionId]: newValue };
+                                });
+                                setError('');
+                              }}
+                              className="mt-1 w-5 h-5 text-[#0075b2] focus:ring-[#0091d9] rounded cursor-pointer"
+                            />
+                            <span className="text-gray-800 group-hover:text-gray-900 flex-1">{opt.text}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {question.type === 'text' && (
+                    <textarea
+                      value={answers[questionId] || ''}
+                      onChange={(e) => {
+                        setAnswers(prev => ({ ...prev, [questionId]: e.target.value }));
+                        setError('');
+                      }}
+                      rows={6}
+                      className="w-full px-4 py-3 text-lg border-2 border-gray-300 rounded-lg focus:border-[#0075b2] focus:outline-none focus:ring-0 transition"
+                      placeholder="Type your answer here..."
+                      autoFocus
+                    />
+                  )}
+                </div>
+              );
+            })()}
+          </div>
+
+          {error && (
+            <div className="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+              {error}
+            </div>
+          )}
+
+          <div className="flex gap-4 mt-8 pt-6 border-t border-gray-200">
+            {currentStep > 0 && (
+              <button
+                onClick={handleBack}
+                className="flex items-center gap-2 px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium"
+              >
+                <ChevronLeft size={20} />
+                Back
+              </button>
+            )}
+            <button
+              onClick={handleNext}
+              className="flex-1 flex items-center justify-center gap-2 text-white py-3 rounded-lg transition font-medium text-lg"
+              style={{ backgroundColor: "#0075b2" }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "#005a8a"}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "#0075b2"}
+            >
+              {currentStep === totalSteps - 1 ? 'View Results' : 'Next'}
+              {currentStep < totalSteps - 1 && <ChevronRight size={20} />}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+    
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<ResonancePulseForm />);
+  </script>
+</body>
+</html>
